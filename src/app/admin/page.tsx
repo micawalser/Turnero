@@ -28,16 +28,14 @@ interface Service {
 export default function AdminPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'archived'>('all');
-  const [isLoading, setIsLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const router = useRouter();
 
-  // Mock data - en producción vendría del backend
   const [services, setServices] = useState<Service[]>([
     {
       id: '1',
       name: 'Masaje relajante',
-      description: 'Masaje terapéutico para aliviar el estrés y la tensión muscular',
+      description: 'Masaje terapeutico para aliviar el estres y la tension muscular',
       image: null,
       duration: 60,
       isGroupService: false,
@@ -71,7 +69,7 @@ export default function AdminPage() {
     {
       id: '3',
       name: 'Consulta nutricional',
-      description: 'Asesoramiento personalizado en nutrición y alimentación',
+      description: 'Asesoramiento personalizado en nutricion y alimentacion',
       image: null,
       duration: 45,
       isGroupService: false,
@@ -104,7 +102,7 @@ export default function AdminPage() {
   };
 
   const handleDeleteService = (serviceId: string) => {
-    if (confirm('¿Estás seguro de que quieres eliminar este servicio? Esta acción no se puede deshacer.')) {
+    if (confirm('Estas seguro de que quieres eliminar este servicio? Esta accion no se puede deshacer.')) {
       setServices(prev => prev.filter(service => service.id !== serviceId));
     }
   };
@@ -121,12 +119,9 @@ export default function AdminPage() {
   const totalRevenue = services.reduce((sum, service) => sum + service.totalRevenue, 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-background">
       {/* Admin Navbar */}
-      <AdminNavbar onMenuClick={() => {
-        console.log('Menú hamburguesa clickeado, abriendo sidebar...');
-        setSidebarOpen(true);
-      }} />
+      <AdminNavbar onMenuClick={() => setSidebarOpen(true)} />
 
       {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -135,86 +130,94 @@ export default function AdminPage() {
       <div className="pt-16">
         <div className="max-w-7xl mx-auto px-4 py-8">
           {/* Page Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-              Panel de administración <span className="inline-block">⚙️</span>
+          <div className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+              Panel de administracion
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
+            <p className="text-foreground-muted">
               Gestiona tus servicios y visualiza el rendimiento de tu negocio
             </p>
           </div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="bg-card rounded-2xl p-5 border border-border">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Servicios activos</p>
-                  <p className="text-2xl font-bold text-blue-600">{activeServices}</p>
+                  <p className="text-sm font-medium text-foreground-muted">Servicios activos</p>
+                  <p className="text-2xl font-bold text-primary mt-1">{activeServices}</p>
                 </div>
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">✨</span>
+                <div className="w-11 h-11 bg-primary-light rounded-xl flex items-center justify-center">
+                  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
+                  </svg>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+            <div className="bg-card rounded-2xl p-5 border border-border">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Servicios archivados</p>
-                  <p className="text-2xl font-bold text-gray-600">{archivedServices}</p>
+                  <p className="text-sm font-medium text-foreground-muted">Archivados</p>
+                  <p className="text-2xl font-bold text-foreground-subtle mt-1">{archivedServices}</p>
                 </div>
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">📁</span>
+                <div className="w-11 h-11 bg-background-secondary rounded-xl flex items-center justify-center">
+                  <svg className="w-5 h-5 text-foreground-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+            <div className="bg-card rounded-2xl p-5 border border-border">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Total reservas</p>
-                  <p className="text-2xl font-bold text-green-600">
+                  <p className="text-sm font-medium text-foreground-muted">Total reservas</p>
+                  <p className="text-2xl font-bold text-accent mt-1">
                     {services.reduce((sum, service) => sum + service.totalBookings, 0)}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">📅</span>
+                <div className="w-11 h-11 bg-accent-light rounded-xl flex items-center justify-center">
+                  <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+            <div className="bg-card rounded-2xl p-5 border border-border">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Ingresos totales</p>
-                  <p className="text-2xl font-bold text-purple-600">
+                  <p className="text-sm font-medium text-foreground-muted">Ingresos totales</p>
+                  <p className="text-2xl font-bold text-success mt-1">
                     ${totalRevenue.toLocaleString()}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">💰</span>
+                <div className="w-11 h-11 bg-success-muted rounded-xl flex items-center justify-center">
+                  <svg className="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Controls */}
-          <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 mb-8">
+          <div className="bg-card rounded-2xl p-5 border border-border mb-6">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="flex flex-col sm:flex-row gap-4 flex-1">
+              <div className="flex flex-col sm:flex-row gap-3 flex-1">
                 {/* Search */}
-                <div className="flex-1">
+                <div className="flex-1 max-w-md">
                   <div className="relative">
                     <input
                       type="text"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder="Buscar servicios..."
-                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full pl-10 pr-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-foreground placeholder:text-foreground-subtle"
                     />
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                      <svg className="w-5 h-5 text-foreground-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                       </svg>
                     </div>
@@ -222,44 +225,31 @@ export default function AdminPage() {
                 </div>
 
                 {/* Status Filter */}
-                <div className="flex space-x-2">
-                  <button
-                    onClick={() => setStatusFilter('all')}
-                    className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                      statusFilter === 'all'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    Todos
-                  </button>
-                  <button
-                    onClick={() => setStatusFilter('active')}
-                    className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                      statusFilter === 'active'
-                        ? 'bg-green-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    Activos
-                  </button>
-                  <button
-                    onClick={() => setStatusFilter('archived')}
-                    className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                      statusFilter === 'archived'
-                        ? 'bg-gray-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    Archivados
-                  </button>
+                <div className="flex gap-2">
+                  {[
+                    { value: 'all', label: 'Todos' },
+                    { value: 'active', label: 'Activos' },
+                    { value: 'archived', label: 'Archivados' }
+                  ].map((filter) => (
+                    <button
+                      key={filter.value}
+                      onClick={() => setStatusFilter(filter.value as typeof statusFilter)}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        statusFilter === filter.value
+                          ? 'bg-primary text-white'
+                          : 'bg-background-secondary text-foreground-muted hover:bg-background-tertiary'
+                      }`}
+                    >
+                      {filter.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Create New Service Button */}
               <Link
                 href="/configurar-servicio"
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
+                className="px-5 py-2.5 bg-gradient-to-r from-primary to-primary-hover text-white rounded-xl font-medium hover:shadow-lg hover:shadow-primary/25 transition-all duration-200 flex items-center justify-center gap-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -270,23 +260,27 @@ export default function AdminPage() {
           </div>
 
           {/* Services List */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {filteredServices.length === 0 ? (
-              <div className="bg-white rounded-xl p-12 text-center shadow-lg border border-gray-100">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <div className="bg-card rounded-2xl p-12 text-center border border-border">
+                <div className="w-16 h-16 bg-background-secondary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-foreground-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
                   No se encontraron servicios
                 </h3>
-                <p className="text-gray-600 mb-6">
+                <p className="text-foreground-muted mb-6">
                   {searchTerm || statusFilter !== 'all' 
-                    ? 'Intenta ajustar los filtros de búsqueda'
+                    ? 'Intenta ajustar los filtros de busqueda'
                     : 'Crea tu primer servicio para comenzar'
                   }
                 </p>
                 {!searchTerm && statusFilter === 'all' && (
                   <Link
                     href="/configurar-servicio"
-                    className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                    className="inline-flex items-center px-5 py-2.5 bg-primary text-white rounded-xl font-medium hover:bg-primary-hover transition-colors"
                   >
                     <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -299,70 +293,72 @@ export default function AdminPage() {
               filteredServices.map(service => (
                 <div
                   key={service.id}
-                  className={`bg-white rounded-xl p-6 shadow-lg border-2 transition-all duration-200 ${
+                  className={`bg-card rounded-2xl p-5 border transition-all duration-200 ${
                     service.status === 'archived' 
-                      ? 'border-gray-200 opacity-75' 
-                      : 'border-blue-200 hover:border-blue-300'
+                      ? 'border-border opacity-70' 
+                      : 'border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5'
                   }`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     {/* Service Info */}
                     <div className="flex-1">
-                      <div className="flex items-start space-x-4">
+                      <div className="flex items-start gap-4">
                         {/* Service Image */}
-                        <div className="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div className="w-16 h-16 bg-gradient-to-br from-primary-light to-accent-light rounded-xl flex items-center justify-center shrink-0">
                           {service.image ? (
                             <Image
                               src={service.image}
                               alt={service.name}
-                              width={80}
-                              height={80}
-                              className="rounded-lg object-cover"
+                              width={64}
+                              height={64}
+                              className="rounded-xl object-cover"
                             />
                           ) : (
-                            <span className="text-2xl">🛠️</span>
+                            <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
                           )}
                         </div>
 
                         {/* Service Details */}
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-3 mb-2">
-                            <h3 className="text-xl font-bold text-gray-900">{service.name}</h3>
-                            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <h3 className="text-lg font-semibold text-foreground">{service.name}</h3>
+                            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
                               service.status === 'active'
-                                ? 'bg-green-100 text-green-800'
-                                : 'bg-gray-100 text-gray-800'
+                                ? 'bg-success-muted text-success'
+                                : 'bg-background-secondary text-foreground-subtle'
                             }`}>
                               {service.status === 'active' ? 'Activo' : 'Archivado'}
                             </span>
                             {service.isGroupService && (
-                              <span className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
+                              <span className="px-2 py-0.5 text-xs font-medium bg-accent-light text-accent rounded-full">
                                 Grupal ({service.maxParticipants} cupos)
                               </span>
                             )}
                           </div>
                           
-                          <p className="text-gray-600 mb-3 line-clamp-2">{service.description}</p>
+                          <p className="text-foreground-muted text-sm mb-3 line-clamp-1">{service.description}</p>
                           
-                          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                            <span className="flex items-center">
-                              <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <div className="flex flex-wrap items-center gap-4 text-sm text-foreground-muted">
+                            <span className="flex items-center gap-1">
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                               </svg>
                               {service.duration} min
                             </span>
-                            <span className="flex items-center">
-                              <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <span className="flex items-center gap-1">
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
                               </svg>
                               ${service.price.toLocaleString()}
                             </span>
                             {service.requiresDeposit && (
-                              <span className="flex items-center">
-                                <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <span className="flex items-center gap-1">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                Seña: ${service.depositAmount.toLocaleString()}
+                                Sena: ${service.depositAmount.toLocaleString()}
                                 {service.depositType === 'percentage' && '%'}
                               </span>
                             )}
@@ -372,47 +368,61 @@ export default function AdminPage() {
                     </div>
 
                     {/* Stats and Actions */}
-                    <div className="flex flex-col items-end space-y-4">
+                    <div className="flex items-center gap-6">
                       {/* Stats */}
-                      <div className="text-right">
-                        <div className="text-sm text-gray-500">Reservas totales</div>
-                        <div className="text-2xl font-bold text-blue-600">{service.totalBookings}</div>
-                        <div className="text-sm text-gray-500">Ingresos</div>
-                        <div className="text-lg font-semibold text-green-600">
-                          ${service.totalRevenue.toLocaleString()}
+                      <div className="hidden sm:flex items-center gap-6 text-center">
+                        <div>
+                          <div className="text-xs text-foreground-muted">Reservas</div>
+                          <div className="text-xl font-bold text-accent">{service.totalBookings}</div>
+                        </div>
+                        <div>
+                          <div className="text-xs text-foreground-muted">Ingresos</div>
+                          <div className="text-xl font-bold text-success">${service.totalRevenue.toLocaleString()}</div>
                         </div>
                       </div>
 
                       {/* Actions */}
-                      <div className="flex space-x-2">
+                      <div className="flex gap-2">
                         <button
                           onClick={() => router.push(`/editar-servicio/${service.id}`)}
-                          className="px-3 py-2 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors"
+                          className="p-2 rounded-lg bg-primary-light text-primary hover:bg-primary hover:text-white transition-colors"
+                          title="Editar"
                         >
-                          Editar
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                          </svg>
                         </button>
                         
                         {service.status === 'active' ? (
                           <button
                             onClick={() => handleArchiveService(service.id)}
-                            className="px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                            className="p-2 rounded-lg bg-background-secondary text-foreground-muted hover:bg-background-tertiary transition-colors"
+                            title="Archivar"
                           >
-                            Archivar
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                            </svg>
                           </button>
                         ) : (
                           <button
                             onClick={() => handleActivateService(service.id)}
-                            className="px-3 py-2 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+                            className="p-2 rounded-lg bg-success-muted text-success hover:bg-success hover:text-white transition-colors"
+                            title="Activar"
                           >
-                            Activar
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                            </svg>
                           </button>
                         )}
                         
                         <button
                           onClick={() => handleDeleteService(service.id)}
-                          className="px-3 py-2 text-sm bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors"
+                          className="p-2 rounded-lg bg-error-muted text-error hover:bg-error hover:text-white transition-colors"
+                          title="Eliminar"
                         >
-                          Eliminar
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
                         </button>
                       </div>
                     </div>
@@ -423,8 +433,8 @@ export default function AdminPage() {
           </div>
 
           {/* Floating Chat Button */}
-          <div className="fixed bottom-6 right-6 z-50">
-            <button className="w-14 h-14 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-colors flex items-center justify-center">
+          <div className="fixed bottom-6 right-6 z-30">
+            <button className="w-14 h-14 bg-gradient-to-br from-primary to-accent text-white rounded-2xl shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all duration-200 flex items-center justify-center hover:-translate-y-0.5">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
@@ -434,4 +444,4 @@ export default function AdminPage() {
       </div>
     </div>
   );
-} 
+}

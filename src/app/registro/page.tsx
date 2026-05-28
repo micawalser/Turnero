@@ -20,18 +20,12 @@ export default function RegistroPage() {
     setErrors([]);
     
     try {
-      // Validar formulario
       const validationErrors = validateRegisterForm(data);
       setErrors(validationErrors);
       
       if (validationErrors.length === 0) {
-        // TODO: Implementar lógica de registro con backend
         console.log('Datos de registro:', data);
-        
-        // Simular registro exitoso
         await register(data);
-        
-        // Redirigir a la selección de tipo de negocio
         router.push('/tipo-negocio');
       }
     } catch (error) {
@@ -51,236 +45,293 @@ export default function RegistroPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-8 px-4">
-      <div className="max-w-md mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mb-4 shadow-lg">
-            <span className="text-2xl text-white">🚀</span>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Crear cuenta
-          </h1>
-          <p className="text-gray-600">
-            Únete a turnero y comienza a gestionar tus turnos
+    <div className="min-h-screen bg-background flex">
+      {/* Left side - Branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-accent via-accent-hover to-primary p-12 flex-col justify-between relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-80 h-80 bg-primary/30 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+              <span className="text-white font-bold text-xl">T</span>
+            </div>
+            <span className="text-2xl font-bold text-white">turnero</span>
+          </Link>
+        </div>
+        
+        <div className="relative">
+          <h2 className="text-4xl font-bold text-white mb-4 leading-tight">
+            Empieza a automatizar tus reservas hoy
+          </h2>
+          <p className="text-white/80 text-lg">
+            Configuracion en minutos. Sin tarjeta de credito. Soporte en espanol.
           </p>
         </div>
+        
+        <div className="relative space-y-4">
+          {[
+            { icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z', text: 'Configuracion en minutos' },
+            { icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z', text: 'Reservas 24/7 automaticas' },
+            { icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z', text: 'Sin comisiones ocultas' }
+          ].map((item, i) => (
+            <div key={i} className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={item.icon} />
+                </svg>
+              </div>
+              <span className="text-white/90">{item.text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
-        {/* Error general */}
-        {getGeneralError() && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-red-600 text-sm flex items-center">
-              <span className="mr-2">⚠️</span>
-              {getGeneralError()}
+      {/* Right side - Form */}
+      <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
+        <div className="w-full max-w-md py-8">
+          {/* Mobile Logo */}
+          <div className="lg:hidden text-center mb-8">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center shadow-lg shadow-primary/25">
+                <span className="text-white font-bold text-xl">T</span>
+              </div>
+              <span className="text-2xl font-bold text-foreground">turnero</span>
+            </Link>
+          </div>
+
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-foreground mb-2">
+              Crear cuenta
+            </h1>
+            <p className="text-foreground-muted">
+              Unite a turnero y comenza a gestionar tus turnos
             </p>
           </div>
-        )}
 
-        {/* Formulario de registro */}
-        <Formulario 
-          onSubmit={handleRegister} 
-          title="" 
-          submitText="Crear cuenta"
-        >
-          {/* Nombre */}
-          <div className="space-y-2">
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-              Nombre completo
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 ${
-                getFieldError('name') 
-                  ? 'border-red-300 bg-red-50' 
-                  : 'border-gray-300 hover:border-blue-400'
-              }`}
-              placeholder="Tu nombre completo"
-            />
-            {getFieldError('name') && (
-              <p className="text-red-500 text-sm flex items-center">
-                <span className="mr-1">⚠️</span>
-                {getFieldError('name')}
-              </p>
-            )}
-          </div>
+          {/* Error general */}
+          {getGeneralError() && (
+            <div className="mb-6 p-4 bg-error-muted border border-error/20 rounded-xl flex items-center gap-3">
+              <svg className="w-5 h-5 text-error shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <p className="text-error text-sm">{getGeneralError()}</p>
+            </div>
+          )}
 
-          {/* Email */}
-          <div className="space-y-2">
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 ${
-                getFieldError('email') 
-                  ? 'border-red-300 bg-red-50' 
-                  : 'border-gray-300 hover:border-blue-400'
-              }`}
-              placeholder="tu@email.com"
-            />
-            {getFieldError('email') && (
-              <p className="text-red-500 text-sm flex items-center">
-                <span className="mr-1">⚠️</span>
-                {getFieldError('email')}
-              </p>
-            )}
-          </div>
-
-          {/* Teléfono */}
-          <div className="space-y-2">
-            <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
-              Teléfono (opcional)
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 ${
-                getFieldError('phone') 
-                  ? 'border-red-300 bg-red-50' 
-                  : 'border-gray-300 hover:border-blue-400'
-              }`}
-              placeholder="+54 11 1234-5678"
-            />
-            {getFieldError('phone') && (
-              <p className="text-red-500 text-sm flex items-center">
-                <span className="mr-1">⚠️</span>
-                {getFieldError('phone')}
-              </p>
-            )}
-          </div>
-
-          {/* Contraseña */}
-          <div className="space-y-2">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-              Contraseña
-            </label>
-            <div className="relative">
+          {/* Formulario */}
+          <Formulario 
+            onSubmit={handleRegister} 
+            title="" 
+            submitText="Crear cuenta"
+          >
+            {/* Nombre */}
+            <div className="space-y-2">
+              <label htmlFor="name" className="block text-sm font-medium text-foreground">
+                Nombre completo
+              </label>
               <input
-                type={showPassword ? 'text' : 'password'}
-                id="password"
-                name="password"
+                type="text"
+                id="name"
+                name="name"
                 required
-                className={`w-full px-4 py-3 pr-12 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 ${
-                  getFieldError('password') 
-                    ? 'border-red-300 bg-red-50' 
-                    : 'border-gray-300 hover:border-blue-400'
+                className={`w-full px-4 py-3 bg-card border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-foreground placeholder:text-foreground-subtle ${
+                  getFieldError('name') 
+                    ? 'border-error bg-error-muted' 
+                    : 'border-border hover:border-primary/50'
                 }`}
-                placeholder="Mínimo 8 caracteres"
+                placeholder="Tu nombre completo"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-              >
-                {showPassword ? '🙈' : '👁️'}
-              </button>
+              {getFieldError('name') && (
+                <p className="text-error text-sm flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {getFieldError('name')}
+                </p>
+              )}
             </div>
-            {getFieldError('password') && (
-              <p className="text-red-500 text-sm flex items-center">
-                <span className="mr-1">⚠️</span>
-                {getFieldError('password')}
-              </p>
-            )}
-          </div>
 
-          {/* Confirmar contraseña */}
-          <div className="space-y-2">
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
-              Confirmar contraseña
-            </label>
-            <div className="relative">
+            {/* Email */}
+            <div className="space-y-2">
+              <label htmlFor="email" className="block text-sm font-medium text-foreground">
+                Email
+              </label>
               <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                id="confirmPassword"
-                name="confirmPassword"
+                type="email"
+                id="email"
+                name="email"
                 required
-                className={`w-full px-4 py-3 pr-12 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 ${
-                  getFieldError('confirmPassword') 
-                    ? 'border-red-300 bg-red-50' 
-                    : 'border-gray-300 hover:border-blue-400'
+                className={`w-full px-4 py-3 bg-card border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-foreground placeholder:text-foreground-subtle ${
+                  getFieldError('email') 
+                    ? 'border-error bg-error-muted' 
+                    : 'border-border hover:border-primary/50'
                 }`}
-                placeholder="Repite tu contraseña"
+                placeholder="tu@email.com"
               />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              {getFieldError('email') && (
+                <p className="text-error text-sm flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {getFieldError('email')}
+                </p>
+              )}
+            </div>
+
+            {/* Telefono */}
+            <div className="space-y-2">
+              <label htmlFor="phone" className="block text-sm font-medium text-foreground">
+                Telefono <span className="text-foreground-subtle">(opcional)</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                className={`w-full px-4 py-3 bg-card border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-foreground placeholder:text-foreground-subtle ${
+                  getFieldError('phone') 
+                    ? 'border-error bg-error-muted' 
+                    : 'border-border hover:border-primary/50'
+                }`}
+                placeholder="+54 11 1234-5678"
+              />
+              {getFieldError('phone') && (
+                <p className="text-error text-sm flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {getFieldError('phone')}
+                </p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div className="space-y-2">
+              <label htmlFor="password" className="block text-sm font-medium text-foreground">
+                Contrasena
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  id="password"
+                  name="password"
+                  required
+                  className={`w-full px-4 py-3 pr-12 bg-card border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-foreground placeholder:text-foreground-subtle ${
+                    getFieldError('password') 
+                      ? 'border-error bg-error-muted' 
+                      : 'border-border hover:border-primary/50'
+                  }`}
+                  placeholder="Minimo 8 caracteres"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-foreground-muted hover:text-foreground transition-colors"
+                >
+                  {showPassword ? (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+              {getFieldError('password') && (
+                <p className="text-error text-sm flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {getFieldError('password')}
+                </p>
+              )}
+            </div>
+
+            {/* Confirm Password */}
+            <div className="space-y-2">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-foreground">
+                Confirmar contrasena
+              </label>
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  required
+                  className={`w-full px-4 py-3 pr-12 bg-card border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-foreground placeholder:text-foreground-subtle ${
+                    getFieldError('confirmPassword') 
+                      ? 'border-error bg-error-muted' 
+                      : 'border-border hover:border-primary/50'
+                  }`}
+                  placeholder="Repite tu contrasena"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-foreground-muted hover:text-foreground transition-colors"
+                >
+                  {showConfirmPassword ? (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+              {getFieldError('confirmPassword') && (
+                <p className="text-error text-sm flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {getFieldError('confirmPassword')}
+                </p>
+              )}
+            </div>
+
+            {/* Terms */}
+            <div className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                required
+                className="w-4 h-4 text-primary border-border rounded focus:ring-primary accent-primary mt-0.5"
+              />
+              <label htmlFor="terms" className="text-sm text-foreground-muted">
+                Acepto los{' '}
+                <Link href="/terminos" className="text-primary hover:text-primary-hover transition-colors">
+                  terminos y condiciones
+                </Link>
+                {' '}y la{' '}
+                <Link href="/privacidad" className="text-primary hover:text-primary-hover transition-colors">
+                  politica de privacidad
+                </Link>
+              </label>
+            </div>
+          </Formulario>
+
+          {/* Login Link */}
+          <div className="text-center mt-6">
+            <p className="text-foreground-muted">
+              Ya tenes una cuenta?{' '}
+              <Link 
+                href="/login" 
+                className="text-primary font-semibold hover:text-primary-hover transition-colors"
               >
-                {showConfirmPassword ? '🙈' : '👁️'}
-              </button>
-            </div>
-            {getFieldError('confirmPassword') && (
-              <p className="text-red-500 text-sm flex items-center">
-                <span className="mr-1">⚠️</span>
-                {getFieldError('confirmPassword')}
-              </p>
-            )}
-          </div>
-
-          {/* Términos y condiciones */}
-          <div className="flex items-start space-x-3">
-            <input
-              type="checkbox"
-              id="terms"
-              name="terms"
-              required
-              className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mt-1"
-            />
-            <label htmlFor="terms" className="text-sm text-gray-600">
-              Acepto los{' '}
-              <Link href="/terminos" className="text-blue-600 hover:underline">
-                términos y condiciones
+                Inicia sesion aqui
               </Link>
-              {' '}y la{' '}
-              <Link href="/privacidad" className="text-blue-600 hover:underline">
-                política de privacidad
-              </Link>
-            </label>
-          </div>
-        </Formulario>
-
-        {/* Login Link */}
-        <div className="text-center mt-6">
-          <p className="text-gray-600">
-            ¿Ya tienes una cuenta?{' '}
-            <Link 
-              href="/login" 
-              className="text-blue-600 font-semibold hover:underline hover:text-blue-700 transition-colors"
-            >
-              Inicia sesión aquí
-            </Link>
-          </p>
-        </div>
-
-        {/* Beneficios */}
-        <div className="mt-8 bg-white rounded-xl p-6 shadow-lg border border-gray-100">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4 text-center">
-            ¿Por qué elegir turnero?
-          </h3>
-          <div className="space-y-3">
-            <div className="flex items-center space-x-3">
-              <span className="text-green-500 text-xl">✅</span>
-              <span className="text-sm text-gray-600">Configuración en minutos</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-green-500 text-xl">✅</span>
-              <span className="text-sm text-gray-600">Reservas 24/7 automáticas</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-green-500 text-xl">✅</span>
-              <span className="text-sm text-gray-600">Sin comisiones ocultas</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-green-500 text-xl">✅</span>
-              <span className="text-sm text-gray-600">Soporte personalizado</span>
-            </div>
+            </p>
           </div>
         </div>
       </div>
