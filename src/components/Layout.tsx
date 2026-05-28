@@ -10,7 +10,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const pathname = usePathname();
   
-  // Páginas que tienen su propia navegación y no necesitan el Navbar
+  // Paginas que tienen su propia navegacion y no necesitan el Navbar
   const pagesWithOwnNav = [
     '/',
     '/admin',
@@ -31,11 +31,11 @@ export default function Layout({ children }: LayoutProps) {
   const shouldShowNavbar = !pagesWithOwnNav.some(page => pathname?.startsWith(page));
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {shouldShowNavbar && <Navbar />}
       <main className={shouldShowNavbar ? "max-w-7xl mx-auto px-4 py-8" : ""}>
         {children}
       </main>
     </div>
   );
-} 
+}

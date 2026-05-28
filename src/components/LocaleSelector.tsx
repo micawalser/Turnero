@@ -46,23 +46,23 @@ export default function LocaleSelector({ className = '' }: { className?: string 
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label={`Región e idioma: ${selectedOption.country}, ${selectedOption.languageLabel}`}
-        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-left shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+        aria-label={`Region e idioma: ${selectedOption.country}, ${selectedOption.languageLabel}`}
+        className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-left transition-colors hover:bg-card-hover hover:border-border-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-background"
       >
         <Flag emoji={selectedOption.flag} />
         <span className="hidden min-w-0 sm:inline">
-          <span className="block truncate text-sm font-medium leading-tight text-gray-800">
+          <span className="block truncate text-sm font-medium leading-tight text-foreground">
             {selectedOption.country}
           </span>
-          <span className="block truncate text-xs leading-tight text-gray-500">
+          <span className="block truncate text-xs leading-tight text-foreground-muted">
             {selectedOption.languageLabel}
           </span>
         </span>
-        <span className="inline text-sm font-medium text-gray-800 sm:hidden">
+        <span className="inline text-sm font-medium text-foreground sm:hidden">
           {selectedOption.languageLabel}
         </span>
         <svg
-          className={`h-4 w-4 shrink-0 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 shrink-0 text-foreground-subtle transition-transform ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -75,8 +75,8 @@ export default function LocaleSelector({ className = '' }: { className?: string 
       {open && (
         <ul
           role="listbox"
-          aria-label="Seleccionar región e idioma"
-          className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+          aria-label="Seleccionar region e idioma"
+          className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-lg shadow-black/20"
         >
           {localeOptions.map((option) => {
             const isSelected = option.id === selectedOption.id;
@@ -88,22 +88,22 @@ export default function LocaleSelector({ className = '' }: { className?: string 
                     setSelectedOptionId(option.id);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-gray-50 ${
-                    isSelected ? 'bg-blue-50' : ''
+                  className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-card-hover ${
+                    isSelected ? 'bg-primary-muted' : ''
                   }`}
                 >
                   <Flag emoji={option.flag} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-gray-900">
+                    <span className="block truncate text-sm font-medium text-foreground">
                       {option.country}
                     </span>
-                    <span className="block truncate text-xs text-gray-500">
+                    <span className="block truncate text-xs text-foreground-muted">
                       {option.languageLabel}
                     </span>
                   </span>
                   {isSelected && (
                     <svg
-                      className="h-4 w-4 shrink-0 text-blue-600"
+                      className="h-4 w-4 shrink-0 text-primary"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                       aria-hidden
